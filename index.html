@@ -1,0 +1,81 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mood Guess Quiz</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="container">
+        <h2>How are you feeling?</h2>
+        <form id="quizForm">
+            <label for="q1">1. How was your sleep?</label>
+            <select id="q1">
+                <option value="1">Bad</option>
+                <option value="2">Average</option>
+                <option value="3">Good</option>
+            </select>
+
+            <label for="q2">2. Are you excited for today?</label>
+            <select id="q2">
+                <option value="1">Not at all</option>
+                <option value="2">A bit</option>
+                <option value="3">Yes!</option>
+            </select>
+
+            <label for="q3">3. How hungry are you?</label>
+            <select id="q3">
+                <option value="1">Not hungry</option>
+                <option value="2">Okay</option>
+                <option value="3">Super hungry</option>
+            </select>
+
+            <label for="q4">4. How stressed are you?</label>
+            <select id="q4">
+                <option value="3">Very stressed</option>
+                <option value="2">Somewhat stressed</option>
+                <option value="1">Relaxed</option>
+            </select>
+
+            <label for="q5">5. How social do you feel?</label>
+            <select id="q5">
+                <option value="1">Not social</option>
+                <option value="2">Okay</option>
+                <option value="3">Very social</option>
+            </select>
+
+            <button type="button" id="submitBtn">Submit</button>
+        </form>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', calculateMood);
+
+        function calculateMood() {
+            let score = 0;
+            for (let i = 1; i <= 5; i++) {
+                score += parseInt(document.getElementById('q' + i).value);
+            }
+
+            let mood = '';
+            if (score <= 7) mood = 'Sad';
+            else if (score <= 11) mood = 'Neutral';
+            else mood = 'Happy';
+
+            const resultEl = document.getElementById('result');
+            resultEl.innerText = 'Your mood: ' + mood;
+            resultEl.classList.remove('sad', 'neutral', 'happy');
+            if (mood === 'Sad') resultEl.classList.add('sad');
+            if (mood === 'Neutral') resultEl.classList.add('neutral');
+            if (mood === 'Happy') resultEl.classList.add('happy');
+        }
+    </script>
+</body>
+
+</html>
